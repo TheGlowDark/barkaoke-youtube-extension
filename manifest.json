@@ -1,0 +1,84 @@
+{
+  "manifest_version": 3,
+  "name": "Barkaoke",
+  "version": "0.8.3",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAnpz8qgKgiOLFYofDnYn5usIj2ytphs+IRjvxv9itNzxvHlgYg/j/oiqu9IMXTMIIzcYWrlFNneHq+Y4j2uoYC0jq0s9p6nQ4s+hCp2U7fKJ0kPBV5PS3k289QMS57snv1nuJu2ywY2azywIdcg8umU5RqnohYfYKmQ4zucClg2bJE1AbdEgq/VeDXlLfXdx1/C9ffbDArcNFjkYpT4itV9gmQl0Nq2sT5HirhJJjoYoA2sCkkxFtAfC0n7q1Xxlkyg9Lcdqw/CVXlPcsyYHEI99SUBJ3Fc098NeYCbIcivkLpSs+VUsX4MqwEU9PDqtGYG75ZKmugfTdiCD2FL/nTwIDAQAB",
+  "description": "Barkaoke — домашнее караоке на YouTube: текст сам подстраивается под видео, подавление вокала, тональность, очередь и баллы.",
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "action": {
+    "default_title": "Barkaoke (Alt+K)",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png"
+    }
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "permissions": [
+    "storage"
+  ],
+  "host_permissions": [
+    "https://lrclib.net/*"
+  ],
+  "content_scripts": [
+    {
+      "matches": [
+        "https://www.youtube.com/*"
+      ],
+      "js": [
+        "content/page-bridge.js"
+      ],
+      "run_at": "document_start",
+      "world": "MAIN"
+    },
+    {
+      "matches": [
+        "https://www.youtube.com/*"
+      ],
+      "js": [
+        "content/util.js",
+        "content/lrc.js",
+        "content/timing.js",
+        "content/title.js",
+        "content/audio.js",
+        "content/lyrics.js",
+        "content/styles.js",
+        "content/scoring.js",
+        "content/autosync.js",
+        "content/align.js",
+        "content/captions.js",
+        "content/app.js"
+      ],
+      "run_at": "document_idle",
+      "css": [
+        "content/page.css"
+      ]
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "audio/karaoke-processor.js",
+        "assets/*"
+      ],
+      "matches": [
+        "https://www.youtube.com/*"
+      ]
+    }
+  ],
+  "commands": {
+    "toggle-panel": {
+      "suggested_key": {
+        "default": "Alt+K"
+      },
+      "description": "Открыть или закрыть панель Barkaoke"
+    }
+  },
+  "minimum_chrome_version": "111"
+}

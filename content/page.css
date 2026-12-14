@@ -1,0 +1,27 @@
+/* Barkaoke: что прячем у самого YouTube.
+   Подключается через manifest, поэтому не зависит от CSP страницы. */
+
+/* Пока идёт караоке — концевые заставки автора (карточки «смотрите также»,
+   кнопка подписки в конце), они ложатся прямо на текст. */
+.html5-video-player.krk-on .ytp-ce-element,
+.html5-video-player.krk-on .ytp-ce-element-show {
+  display: none !important;
+}
+
+/* Пока показан экран результата и таблица рекордов — стена рекомендованных
+   видео, отсчёт автовоспроизведения и полноэкранная сетка рекомендаций. */
+.html5-video-player.krk-res .html5-endscreen,
+.html5-video-player.krk-res .ytp-endscreen-content,
+.html5-video-player.krk-res .videowall-endscreen,
+.html5-video-player.krk-res .ytp-autonav-endscreen-countdown-overlay,
+.html5-video-player.krk-res .ytp-autonav-endscreen-upnext-container,
+.html5-video-player.krk-res .ytp-fullscreen-grid,
+.html5-video-player.krk-res .ytp-modern-videowall-still,
+.html5-video-player.krk-res .ytp-suggestion-set {
+  display: none !important;
+}
+
+/* И на всякий случай поднимаем свой слой над всем, что есть в плеере. */
+.html5-video-player.krk-res > #krk-host {
+  z-index: 2147483000 !important;
+}
